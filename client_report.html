@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCAG Accessibility Report - {{CLIENT}}</title>
+<style>
+  body { margin: 0; padding: 36px 18px; background: #f1f5f9; color: #0f172a;
+         font-family: -apple-system, Segoe UI, Roboto, sans-serif; }
+  .sheet { max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0;
+           border-radius: 16px; padding: 34px 38px; }
+  header { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+           align-items: baseline; }
+  .agency { font-weight: 700; font-size: 16px; }
+  .muted { color: #64748b; font-size: 13px; }
+  h1 { font-size: 26px; margin: 22px 0 4px; }
+  h2 { font-size: 17px; margin: 30px 0 10px; border-bottom: 2px solid #e2e8f0;
+       padding-bottom: 6px; }
+  .hero { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin: 20px 0; }
+  .score { font-size: 52px; font-weight: 800; color: #4f46e5; }
+  .grade { font-size: 15px; font-weight: 700; border-radius: 999px; padding: 6px 14px;
+           background: #eef2ff; color: #4338ca; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+           gap: 10px; flex: 1; }
+  .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; background: #f8fafc; }
+  .card b { display: block; font-size: 21px; }
+  .card span { color: #64748b; font-size: 11px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e2e8f0;
+           vertical-align: top; }
+  th { background: #f1f5f9; }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .sev { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 10px;
+         font-weight: 700; color: #fff; }
+  .sev.critical { background: #dc2626; } .sev.serious { background: #ea580c; }
+  .sev.moderate { background: #d97706; } .sev.minor { background: #2563eb; }
+  .issue { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .issue .head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .issue .pages { color: #64748b; font-size: 12px; }
+  .issue pre { background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 8px;
+               font-size: 11px; overflow-x: auto; white-space: pre-wrap; }
+  .issue a { color: #4f46e5; font-size: 12px; }
+  footer { margin-top: 28px; font-size: 11px; color: #94a3b8; }
+  @media print { body { background: #fff; padding: 0; }
+    .sheet { border: 0; padding: 0; max-width: none; } .issue, tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div class="agency">{{AGENCY}}</div>
+    <div class="muted">{{DATE}}</div>
+  </header>
+
+  <h1>WCAG 2.2 accessibility report</h1>
+  <div class="muted">Prepared for {{CLIENT}} · {{URL}} · {{PAGES}} page(s) audited</div>
+
+  <div class="hero">
+    <div class="score">{{SCORE}}</div>
+    <div class="grade">Grade {{GRADE}}</div>
+    <div class="cards">
+      <div class="card"><b>{{TOTAL}}</b><span>unique issues</span></div>
+      <div class="card"><b>{{CRITICAL}}</b><span>critical</span></div>
+      <div class="card"><b>{{SERIOUS}}</b><span>serious</span></div>
+      <div class="card"><b>{{MODERATE}}</b><span>moderate</span></div>
+      <div class="card"><b>{{MINOR}}</b><span>minor</span></div>
+    </div>
+  </div>
+
+  <h2>Pages audited</h2>
+  <table><thead><tr><th>Page</th><th>Issues</th><th>Critical</th></tr></thead>
+  <tbody>{{PAGE_ROWS}}</tbody></table>
+
+  <h2>Issues, grouped across pages</h2>
+  <div class="muted" style="margin-bottom:8px">A repeated header or footer error appears once,
+  with the number of affected pages, instead of once per page.</div>
+  {{ISSUES}}
+
+  <footer>Audited with axe-core {{AXE_VERSION}} and the WCAG 2.0/2.1/2.2 A+AA rule sets,
+  plus a 24x24 target-size check and a keyboard-trap heuristic.
+  {{CREDIT}}</footer>
+</div>
+</body>
+</html>
